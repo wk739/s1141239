@@ -6,6 +6,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -22,6 +23,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -46,6 +51,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun ExamScreen(modifier: Modifier = Modifier) {
     val scrollState = rememberScrollState()
+    var promptText by remember { mutableStateOf("上下捲動，點選動物") }
+    var targetAnimal by remember { mutableStateOf("") }
 
     Row(
         modifier = modifier
@@ -60,7 +67,7 @@ fun ExamScreen(modifier: Modifier = Modifier) {
         ) {
             Text(text = "動物塗鴉 (劉宥男)", fontSize = 18.sp)
             Spacer(modifier = Modifier.height(8.dp))
-            Text(text = "上下捲動，點選動物", fontSize = 16.sp)
+            Text(text = promptText, fontSize = 16.sp)
             Spacer(modifier = Modifier.height(8.dp))
 
             Column(
@@ -73,19 +80,34 @@ fun ExamScreen(modifier: Modifier = Modifier) {
                 Image(
                     painter = painterResource(id = R.drawable.fish),
                     contentDescription = "fish",
-                    modifier = Modifier.size(130.dp)
+                    modifier = Modifier
+                        .size(130.dp)
+                        .clickable {
+                            promptText = "請畫出 幸福魚 (fish)"
+                            targetAnimal = "fish"
+                        }
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Image(
                     painter = painterResource(id = R.drawable.sheep),
                     contentDescription = "sheep",
-                    modifier = Modifier.size(130.dp)
+                    modifier = Modifier
+                        .size(130.dp)
+                        .clickable {
+                            promptText = "請畫出 喜樂羊 (sheep)"
+                            targetAnimal = "sheep"
+                        }
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Image(
                     painter = painterResource(id = R.drawable.dove),
                     contentDescription = "dove",
-                    modifier = Modifier.size(130.dp)
+                    modifier = Modifier
+                        .size(130.dp)
+                        .clickable {
+                            promptText = "請畫出 平安鴿 (dove)"
+                            targetAnimal = "dove"
+                        }
                 )
             }
         }
@@ -120,7 +142,7 @@ fun ExamScreen(modifier: Modifier = Modifier) {
                     .fillMaxSize()
                     .border(2.dp, Color.Blue)
             ) {
-                // v2 純版面，畫布先留空
+                // v3 畫布先留空
             }
         }
     }
